@@ -1,0 +1,3 @@
+# Load-test plan
+
+No capacity claim is made; this prototype has not been load-tested. Before a 500-clinic target, model 500 tenants with 5–20 monthly workflows each, 20 concurrent workflow starts at peak, 30 concurrent SSE subscribers, 50 API requests/second burst, and document ingestion as a separate queue. Record p50/p95 API latency, DB pool saturation, queue wait/runtime, provider 429/error rates, per-tenant fairness, SSE reconnect recovery, and tenant-isolation results. Increase API/worker replicas independently; verify MySQL indexes and tenant-aware connection pools; test backpressure and dead-letter recovery.

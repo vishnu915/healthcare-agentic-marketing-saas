@@ -1,0 +1,25 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+node_modules/
+dist/
+.vite/
+coverage/
+*.log
+*.db
+uploads/
+mysql_data/
+qdrant_data/
+redis_data/
+# Local environment variants and generated build metadata
+.env.*
+!.env.example
+*.tsbuildinfo
+
+# Keep only the finished PDF in source control
+project-docs/*
+!project-docs/Project_Documentation.pdf

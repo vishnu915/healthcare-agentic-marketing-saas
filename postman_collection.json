@@ -1,0 +1,16 @@
+{
+  "info": {"name": "CarePilot Assessment API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json", "description": "Synthetic assessment workflow; do not use real patient information."},
+  "variable": [{"key":"baseUrl","value":"http://localhost:8000/api/v1"},{"key":"token","value":""},{"key":"clinicId","value":""},{"key":"workflowId","value":""},{"key":"approvalId","value":""}],
+  "item": [
+    {"name":"Register clinic","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"email\":\"{{demo_email}}\",\"password\":\"A-strong-demo-pass-2026\",\"full_name\":\"Clinic Owner\",\"clinic_name\":\"Example GP Clinic\",\"location\":\"London, United Kingdom\",\"website\":\"https://example.test\",\"services\":[\"Private GP appointments\",\"Health screening\",\"Travel vaccinations\"],\"objective\":\"Increase local enquiries and bookings over the next month\"}"},"url":"{{baseUrl}}/auth/register"}},
+    {"name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"email\":\"{{demo_email}}\",\"password\":\"DemoClinic!2026\"}"},"url":"{{baseUrl}}/auth/login"}},
+    {"name":"Dashboard","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/clinics/{{clinicId}}/dashboard"}},
+    {"name":"Start strategy workflow","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"objective\":\"Increase patient enquiries and bookings while improving local visibility within a £2,000 monthly budget\",\"include_advertising\":false}"},"url":"{{baseUrl}}/workflows"}},
+    {"name":"Workflow state","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/workflows/{{workflowId}}"}},
+    {"name":"Workflow events (SSE)","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}","description":"SSE event stream; use a streaming client."}],"url":"{{baseUrl}}/workflows/{{workflowId}}/events"}},
+    {"name":"Workflow artifacts","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/workflows/{{workflowId}}/artifacts"}},
+    {"name":"Approvals","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/approvals?status=pending"}},
+    {"name":"Approve package","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"comment\":\"Reviewed for accuracy and approved for simulated publishing.\"}"},"url":"{{baseUrl}}/approvals/{{approvalId}}/approve"}},
+    {"name":"Audit history","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/audit/logs?workflow_id={{workflowId}}"}}
+  ]
+}

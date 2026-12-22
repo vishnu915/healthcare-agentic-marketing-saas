@@ -1,0 +1,9 @@
+export type User = { id: string; email: string; full_name: string }
+export type Clinic = { id: string; name: string; location: string; clinic_type: string; website?: string | null; services: string[]; objective: string; monthly_budget: number; brand_voice: string; is_synthetic: boolean }
+export type Workflow = { id: string; clinic_id: string; objective: string; status: string; provider: string; created_at: string; updated_at: string; error?: string | null; state?: Record<string, any>; approval_id?: string | null }
+export type Artifact = { id: string; workflow_id: string; agent_key: string; artifact_type: string; title: string; version: number; content: Record<string, any>; sources: string[]; created_at: string }
+export type Approval = { id: string; workflow_id: string; status: string; artifact_id: string; artifact_version: number; reviewer_comment?: string | null; created_at: string; objective: string; artifact: Artifact; artifacts: Artifact[] }
+export type WorkflowTask = { id: string; agent_key: string; status: string; input: Record<string, any>; upstream_artifact_ids: string[]; output_artifact_id?: string | null; tokens_in: number; tokens_out: number; latency_ms: number; error?: string | null; started_at?: string | null; completed_at?: string | null }
+export type AgentMetric = { id: string; name: string; status: string; completed_tasks: number; last_execution: string | null; average_latency_ms: number; tokens_used: number; tools: string[] }
+export type KnowledgeDocumentRecord = { id: string; source_name: string; file_type: string; ingestion_status: string; chunk_count: number; error?: string | null; created_at: string }
+export type KnowledgeSearchResult = { source_name: string; document_id: string; chunk_id: string; reference: string; page_number?: number | null; score: number; text: string }

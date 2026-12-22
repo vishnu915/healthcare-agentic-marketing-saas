@@ -1,0 +1,7 @@
+# Security and healthcare governance
+
+This is a development prototype, not a security-reviewed service and not a legal compliance claim. Before real clinic use, complete a DPIA and data-flow review, determine controller/processor roles and lawful basis, retention/deletion and subject-rights processes, subprocessors and international-transfer controls, access reviews, incident response, penetration testing, backup recovery, and specialist review of UK GDPR, PECR, healthcare advertising, consent, and professional guidance.
+
+The demonstration uses synthetic data only. Do not enter patient or other special-category data. Provider calls must be opt-in, secrets must come from a secret manager, and sensitive input needs redaction. Clinical questions are escalated; agents cannot diagnose, prescribe, or triage. Marketing claims require human review. Advertising spend and public publishing are simulation-only in this assessment environment.
+
+Current controls include password hashing, signed bearer tokens, role membership, tenant-scoped access helpers, bounded document validation, tenant-filtered Qdrant retrieval followed by MySQL ownership validation, source references, approval version checks, idempotent simulated execution, and append-only workflow/audit events. Remaining gaps include token refresh rotation, MFA, email recovery, cookie/CSRF strategy, OAuth/PKCE, encrypted integration credentials, rate limiting, fine-grained document ACLs, data export/erasure, and independent validation.
